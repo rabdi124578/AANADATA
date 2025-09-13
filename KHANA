@@ -1,0 +1,39 @@
+# app.py - FoodWise 
+import streamlit as st
+import pandas as pd
+import sqlite3
+from datetime import datetime, timedelta
+from streamlit.components.v1 import html
+
+# ---------------------- CONFIG ----------------------
+st.set_page_config(page_title="FoodWise", page_icon="🍲", layout="wide")
+DB_PATH = "orders.db"
+
+# ---------------------- DATABASE HELPERS ----------------------
+def get_conn():
+    return sqlite3.connect(DB_PATH, check_same_thread=False)
+
+def init_db():
+    conn = get_conn()
+    c = conn.cursor()
+    # Create table with columns for NGO info as well
+    c.execute("""
+    CREATE TABLE IF NOT EXISTS orders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        restaurant TEXT,
+        username TEXT,
+        item TEXT,
+        qty TEXT,
+        pickup TEXT,
+        location TEXT,
+        contact TEXT,
+        notes TEXT,
+        price TEXT,
+        status TEXT,
+        posted_on TEXT,
+        confirmed_by TEXT,
+        confirmed_on TEXT,
+        ngo_contact TEXT,
+        ngo_location TEXT
+    )
+    """)
