@@ -7,7 +7,7 @@ from streamlit.components.v1 import html
 
 # ---------------------- CONFIG ----------------------
 st.set_page_config(page_title="FoodWise", page_icon="🍲", layout="wide")
-DB_PATH = "orders.db"
+DB_PATH = "orders.db"X
 
 # ---------------------- DATABASE HELPERS ----------------------
 def get_conn():
@@ -37,3 +37,8 @@ def init_db():
         ngo_location TEXT
     )
     """)
+to line in bgm typed ef and to let the info do the rest thing 
+info gather info int 
+   to
+server typr
+
